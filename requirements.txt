@@ -6,3 +6,6 @@ pytest
 fastapi
 uvicorn
 httpx
+sqlalchemy
+pymysql
+cryptography

@@ -1,4 +1,6 @@
-from typing import Optional
+#Phase 3 + 4
+from datetime import datetime
+from typing import Dict, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -38,11 +40,31 @@ class TransactionIn(BaseModel):
 
 
 class PredictionOut(BaseModel):
-    # allow field names that start with "model_"
     model_config = ConfigDict(protected_namespaces=())
 
-    id: Optional[int] = None  # filled in Phase 4, when predictions are stored
+    id: Optional[int] = None
     fraud_probability: float
     is_fraud: bool
     threshold: float
     model_version: str
+
+
+class PredictionRecord(BaseModel):
+    """A stored prediction, read back from the database."""
+    model_config = ConfigDict(protected_namespaces=(), from_attributes=True)
+
+    id: int
+    amount: float
+    fraud_probability: float
+    is_fraud: bool
+    threshold: float
+    model_version: str
+    created_at: datetime
+
+
+class StatsOut(BaseModel):
+    total_predictions: int
+    flagged: int
+    flagged_rate: float
+    avg_fraud_probability: float
+    by_model_version: Dict[str, int]
